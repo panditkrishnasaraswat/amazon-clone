@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Navbar Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #232f3e;
+            color: white;
+        }
+        
+        .navbar {
+            background-color: #131921;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            height: 80px;
+            width: 1350px;
+            justify-content: space-between;
+        }
+        
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 30px;
+            margin-left: 20px;
+        }
+        
+        .location {
+            font-size: 14px;
+            margin-left: 50px;
+        }
+        
+        .location span {
+            font-weight: bold;
+            display: block;
+        }
+        
+        .search-bar {
+            flex: 1;
+            display: flex;
+            margin: 0 20px;
+            max-width: 700px;
+            margin-left: 200px;
+        }
+        
+        .search-bar select {
+            padding: 8px;
+            border: none;
+            border-top-left-radius: 5px;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 8px;
+            border: none;
+        }
+        
+        .search-bar button {
+            padding: 8px 15px;
+            background-color: #febd69;
+            border: none;
+            border-top-right-radius: 5px;
+            border-bottom-right-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .nav-items {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .nav-items div {
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        
+        .nav-items span {
+            font-weight: bold;
+            display: block;
+        }
+        
+        .menu-bar {
+            background-color: #232f3e;
+            color: white;
+            display: flex;
+            padding: 10px 20px;
+            font-size: 14px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .menu-bar div {
+            cursor: pointer;
+            margin: 2px;
+        }
+        
+        .footer {
+            background-color: #232f3e;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .back-to-top {
+            padding: 10px;
+            background-color: #37475a;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .footer-sections {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 40px 0;
+            border-top: 1px solid #3a4553;
+            border-bottom: 1px solid #3a4553;
+        }
+        
+        .footer-column {
+            width: 200px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .footer-column h4 {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            width: 80px;
+        }
+        
+        .settings button {
+            background-color: #37475a;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .settings button:hover {
+            background-color: #485769;
+        }
+        
+        .footer-services {
+            background-color: #131a22;
+            color: #ddd;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .service-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .service-links div {
+            max-width: 160px;
+            font-size: 12px;
+            text-align: left;
+            line-height: 1.4;
+        }
+        
+        .service-links strong {
+            color: #fff;
+        }
+        
+        .footer-legal {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .footer-legal a {
+            margin: 0 10px;
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer-legal a:hover {
+            text-decoration: underline;
+        }
+        
+        #para {
+            font-size: 16px;
+        }
+        
+        body {
+            background-color: #f0f2f2;
+            font-family: Arial, sans-serif;
+        }
+        
+        .appliance1-box {
+            background-color: white;
+            width: 300px;
+            padding: 16px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .appliance1-box h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        
+        .product1-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .product1 {
+            text-align: center;
+        }
+        
+        .product1 img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .product1 p {
+            margin-top: 4px;
+            font-size: 14px;
+        }
+        
+        .see-more {
+            margin-top: 16px;
+        }
+        
+        .see-more a {
+            color: #007185;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .see-more a:hover {
+            text-decoration: underline;
+        }
+        
+        h2,
+        p {
+            color: black;
+        }
+        
+        .home-style-box {
+            background-color: #fff;
+            width: 300px;
+            margin-top: 0%;
+            padding: 16px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+        
+        .home-style-box h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        
+        .item1-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .item1 {
+            text-align: center;
+        }
+        
+        .item1 img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .item1 p {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        
+        .explore-link {
+            margin-top: 16px;
+        }
+        
+        .explore-link a {
+            color: #007185;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .explore-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .ps5-box {
+            background-color: #fff;
+            width: 300px;
+            margin: 0%;
+            padding: 16px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ps5-box h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        
+        .product2-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .product2 {
+            text-align: center;
+        }
+        
+        .product2 img {
+            width: 100%;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+        }
+        
+        .product2 p {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        
+        .deals-link {
+            margin-top: 16px;
+        }
+        
+        .deals-link a {
+            color: #007185;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .deals-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .deal-box {
+            background-color: #fff;
+            width: 300px;
+            margin: 0%;
+            padding: 16px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .deal-box h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        
+        .product3-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .product3 {
+            text-align: center;
+        }
+        
+        .product3 img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .product3 p {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        
+        .explore-link {
+            margin-top: 16px;
+        }
+        
+        .explore-link a {
+            color: #007185;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .explore-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .alldivs {
+            margin: 20px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        body {
+            background-color: #f0f2f2;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        .container11 {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 20px;
+        }
+        
+        .box11 {
+            background-color: #ffffff;
+            width: 300px;
+            height: 350px;
+            padding: 16px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .box11 h2 {
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+        
+        .grid11 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .item11 {
+            text-align: center;
+        }
+        
+        .item11 img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .item11 p {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        
+        .link {
+            margin-top: 12px;
+        }
+        
+        .link a {
+            color: #007185;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .link a:hover {
+            text-decoration: underline;
+        }
+        
+        body {
+            background-color: #f0f2f2;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .carousel-container {
+            background-color: #fff;
+            margin-bottom: 30px;
+            padding: 16px;
+            border: 1px solid #ddd;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .carousel-header h2 {
+            font-size: 18px;
+        }
+        
+        .carousel-header a {
+            color: #007185;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+        }
+        
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .product {
+            min-width: 160px;
+            margin-right: 12px;
+            text-align: center;
+        }
+        
+        .product img {
+            height: 130px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1;
+        }
+        
+        .nav-left {
+            left: 0;
+        }
+        
+        .nav-right {
+            right: 0;
+        }
+        
+        .carousel:hover .nav-button {
+            display: block;
+        }
+        
+        body {
+            background-color: #f0f2f2;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .carousel-box {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .carousel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .carousel-header h2 {
+            font-size: 18px;
+            margin: 0;
+        }
+        
+        .carousel-header a {
+            color: #007185;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .carousel-track {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+        }
+        
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .item {
+            flex: 0 0 auto;
+            width: 160px;
+        }
+        
+        .item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            height: 60px;
+            width: 30px;
+            z-index: 1;
+        }
+        
+        .nav-left {
+            left: 0;
+        }
+        
+        .nav-right {
+            right: 0;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        
+        .container22 {
+            display: flex;
+            overflow-x: auto;
+            padding: 20px;
+            gap: 20px;
+            background-color: #fff;
+        }
+        
+        .product22-box {
+            flex: 0 0 260px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product22-box h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .images22 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .images22 img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            padding: 5px;
+            background-color: #fff;
+            border-radius: 4px;
+        }
+        
+        h3 {
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="navbar">
+        <div class="logo">
+            <img src="amazonlogo52.png" alt="Amazon" />
+            <div class="location">
+                Deliver to
+                <span>India</span>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <select>
+        <option>All</option>
+        <option>Electronics</option>
+        <option>Fashion</option>
+        <option>Home</option>
+      </select>
+            <input type="text" placeholder="Search Amazon.in">
+            <button>🔍</button>
+        </div>
+
+        <div class="nav-items">
+            <div>🇮🇳 EN</div>
+            <div>Hello, sign in<span>Account & Lists</span></div>
+            <div>Returns<span>& Orders</span></div>
+            <div>🛒<span>Cart</span></div>
+        </div>
+    </div>
+
+
+    <div class="menu-bar">
+        <div>☰ All</div>
+        <div>Fresh</div>
+        <div>MX Player</div>
+        <div>Sell</div>
+        <div>Bestsellers</div>
+        <div>Mobiles</div>
+        <div>Prime ▾</div>
+        <div>Today's Deals</div>
+        <div>Customer Service</div>
+        <div>Fashion</div>
+        <div>New Releases</div>
+        <div>Amazon Pay</div>
+        <div>Electronics</div>
+        <div>Home & Kitchen</div>
+        <div>Computers</div>
+    </div>
+
+
+
+    <div class="alldivs">
+        <div class="appliance1-box">
+            <h2>Appliances for your home |<br>Up to 55% off</h2>
+
+            <div class="product1-grid">
+                <div class="product1">
+                    <img src="image5.jpg" alt="Air conditioners">
+                    <p>Air conditioners</p>
+                </div>
+                <div class="product1">
+                    <img src="image6.jpg" alt="Refrigerators">
+                    <p>Refrigerators</p>
+                </div>
+                <div class="product1">
+                    <img src="image7.jpg" alt="Microwaves">
+                    <p>Microwaves</p>
+                </div>
+                <div class="product1">
+                    <img src="image4.jpg" alt="Washing machines">
+                    <p>Washing machines</p>
+                </div>
+            </div>
+
+            <div class="see-more">
+                <a href="#">See more</a>
+            </div>
+        </div>
+
+        <div class="home-style-box">
+            <h2>Revamp your home in style</h2>
+
+            <div class="item1-grid">
+                <div class="item1">
+                    <img src="image11.jpg" alt="Cushion covers">
+                    <p>Cushion covers,<br>bedsheets & more</p>
+                </div>
+                <div class="item1">
+                    <img src="image12.jpg" alt="Figurines">
+                    <p>Figurines, vases & more</p>
+                </div>
+                <div class="item1">
+                    <img src="image13.jpg" alt="Home storage">
+                    <p>Home storage</p>
+                </div>
+                <div class="item1">
+                    <img src="image14.jpg" alt="Lighting">
+                    <p>Lighting solutions</p>
+                </div>
+            </div>
+
+            <div class="explore-link">
+                <a href="#">Explore all</a>
+            </div>
+        </div>
+
+        <div class="ps5-box">
+            <h2>PlayStation 5 Slim &<br>Accessories | No Cost EMI*</h2>
+
+            <div class="product2-grid">
+                <div class="product2">
+                    <img src="image15.jpg" alt="PS5 Slim digital">
+                    <p>PS5 Slim digital edition</p>
+                </div>
+                <div class="product2">
+                    <img src="image16.jpg" alt="PS5 Slim disc">
+                    <p>PS5 Slim disc edition</p>
+                </div>
+                <div class="product2">
+                    <img src="image17.jpg" alt="PS5 Fortnite edition">
+                    <p>PS5 Slim Fortnite digital edition</p>
+                </div>
+                <div class="product2">
+                    <img src="image18.jpg" alt="DualSense controller">
+                    <p>PS5 DualSense Wireless Controller</p>
+                </div>
+            </div>
+
+            <div class="deals-link">
+                <a href="#">See all deals</a>
+            </div>
+        </div>
+
+
+
+        <div class="deal-box">
+            <h2>Under ₹499 | Deals on<br>home improvement…</h2>
+
+            <div class="product3-grid">
+                <div class="product3">
+                    <img src="image19.jpg" alt="Cleaning supplies">
+                    <p>Under ₹199 | Cleaning supplies</p>
+                </div>
+                <div class="product3">
+                    <img src="image20.jpg" alt="Bathroom accessories">
+                    <p>Under ₹399 | Bathroom accessories</p>
+                </div>
+                <div class="product3">
+                    <img src="image21.jpg" alt="Home tools">
+                    <p>Under ₹499 | Home tools</p>
+                </div>
+                <div class="product3">
+                    <img src="image22.jpg" alt="Wallpapers">
+                    <p>Under ₹299 | Wallpapers</p>
+                </div>
+            </div>
+
+            <div class="explore-link">
+                <a href="#">Explore all</a>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="container11">
+
+
+        <div class="box11">
+            <h2>Starting ₹149 | Headphones</h2>
+            <div class="grid11">
+                <div class="item11">
+                    <img src="image23.jpg" alt="boAt">
+                    <p>Starting ₹249 | boAt</p>
+                </div>
+                <div class="item11">
+                    <img src="image24.jpg" alt="Boult">
+                    <p>Starting ₹349 | boult</p>
+                </div>
+                <div class="item11">
+                    <img src="image25.jpg" alt="Noise">
+                    <p>Starting ₹649 | Noise</p>
+                </div>
+                <div class="item11">
+                    <img src="image26.jpg" alt="Zebronics">
+                    <p>Starting ₹149 | Zebronics</p>
+                </div>
+            </div>
+            <div class="link"><a href="#">See all offers</a></div>
+        </div>
+
+
+        <div class="box11">
+            <h2>Automotive essentials | Up to 60% off</h2>
+            <div class="grid11">
+                <div class="item11">
+                    <img src="image27.jpg" alt="Cleaning accessories">
+                    <p>Cleaning accessories</p>
+                </div>
+                <div class="item11">
+                    <img src="image28.jpg" alt="Tyre care">
+                    <p>Tyre & rim care</p>
+                </div>
+                <div class="item11">
+                    <img src="image29.jpg" alt="Helmet">
+                    <p>Helmets</p>
+                </div>
+                <div class="item11">
+                    <img src="image30.jpg" alt="Vacuum cleaner">
+                    <p>Vacuum cleaner</p>
+                </div>
+            </div>
+            <div class="link"><a href="#">See more</a></div>
+        </div>
+
+
+        <div class="box11">
+            <h2>Starting ₹199 | Amazon Brands & more</h2>
+            <div class="grid11">
+                <div class="item11">
+                    <img src="image31.jpg" alt="Bedsheets">
+                    <p>Starting ₹199 | Bedsheets</p>
+                </div>
+                <div class="item11">
+                    <img src="image32.jpg" alt="Curtains">
+                    <p>Starting ₹199 | Curtains</p>
+                </div>
+                <div class="item11">
+                    <img src="image33.jpg" alt="Ironing board">
+                    <p>Minimum 40% off | Ironing board</p>
+                </div>
+                <div class="item11">
+                    <img src="image34.jpg" alt="Home decor">
+                    <p>Up to 60% off | Home decor</p>
+                </div>
+            </div>
+            <div class="link"><a href="#">See more</a></div>
+        </div>
+
+
+        <div class="box11">
+            <h2>Get your desired TV screen size | Starting ₹6,999</h2>
+            <div class="grid11">
+                <div class="item11">
+                    <img src="image35.jpg" alt="Budget TVs">
+                    <p>Budget TVs | No Cost EMI</p>
+                </div>
+                <div class="item11">
+                    <img src="image36.jpg" alt="4K TVs">
+                    <p>4K TVs | Up to 24 months EMI</p>
+                </div>
+                <div class="item11">
+                    <img src="image37.jpg" alt="Big screens">
+                    <p>Big Screens | Free installation</p>
+                </div>
+                <div class="item11">
+                    <img src="image15.jpg" alt="Premium TVs">
+                    <p>Ultra Premium TVs | 50% off</p>
+                </div>
+            </div>
+            <div class="link"><a href="#">See all</a></div>
+        </div>
+
+    </div>
+
+
+    <div class="carousel-container">
+        <div class="carousel-header">
+            <h2>Starting ₹70,348 | Ride into your next adventure</h2>
+            <a href="#">See all offers</a>
+        </div>
+        <button class="nav-button nav-left" onclick="scrollLeft('carousel1')">&#8249;</button>
+        <div class="carousel" id="carousel1">
+            <div class="product"><img src="image44.jpg" alt="Bike 1"></div>
+            <div class="product"><img src="image45.jpg" alt="Bike 2"></div>
+            <div class="product"><img src="image46.jpg" alt="Bike 3"></div>
+            <div class="product"><img src="image47.jpg" alt="Bike 4"></div>
+            <div class="product"><img src="image48.jpg" alt="Bike 5"></div>
+            <div class="product"><img src="image49.jpg" alt="Bike 6"></div>
+            <div class="product"><img src="image44.jpg" alt="Bike 6"></div>
+        </div>
+        <button class="nav-button nav-right" onclick="scrollRight('carousel1')">&#8250;</button>
+    </div>
+
+
+    <div class="carousel-container">
+        <div class="carousel-header">
+            <h2>Up to 50% Off | Save on tech essentials from stores near you</h2>
+            <a href="#">See all offers</a>
+        </div>
+        <button class="nav-button nav-left" onclick="scrollLeft('carousel2')">&#8249;</button>
+        <div class="carousel" id="carousel2">
+            <div class="product"><img src="image38.jpg" alt="Keyboard Combo"></div>
+            <div class="product"><img src="image39.jpg" alt="Gamepad"></div>
+            <div class="product"><img src="image40.jpg" alt="Smart TV"></div>
+            <div class="product"><img src="image41.jpg" alt="Smartwatch"></div>
+            <div class="product"><img src="image42.jpg" alt="Mouse"></div>
+            <div class="product"><img src="image43.jpg" alt="Bluetooth Speaker"></div>
+        </div>
+        <button class="nav-button nav-right" onclick="scrollRight('carousel2')">&#8250;</button>
+    </div>
+
+
+
+    <div class="carousel-box">
+        <div class="carousel-header">
+            <h2>Up to 50% Off | Best buys in furniture</h2>
+            <a href="#">See all offers</a>
+        </div>
+
+        <button class="nav-btn nav-left" onclick="scrollLeft('furniture-carousel')">&#8249;</button>
+
+        <div class="carousel-track" id="furniture-carousel">
+            <div class="item">
+                <img src="image50.jpg" alt="Shelf">
+            </div>
+            <div class="item">
+                <img src="image51.jpg" alt="Yellow Chairs">
+            </div>
+            <div class="item">
+                <img src="image52.jpg" alt="Black Chair">
+            </div>
+            <div class="item">
+                <img src="image53.jpg" alt="Brown Chairs">
+            </div>
+            <div class="item">
+                <img src="image54.jpg" alt="Work Desk">
+            </div>
+            <div class="item">
+                <img src="image55.jpg" alt="Red Recliner">
+            </div>
+            <div class="item">
+                <img src="image55.jpg" alt="Red Recliner">
+            </div>
+            <div class="item">
+                <img src="image55.jpg" alt="Red Recliner">
+            </div>
+        </div>
+
+        <button class="nav-btn nav-right" onclick="scrollRight('furniture-carousel')">&#8250;</button>
+    </div>
+
+    <div class="container22">
+        <div class="product22-box">
+            <h3>Starting ₹79 | Best-rated toys for kids</h3>
+            <div class="images22">
+                <img src="img111.jpg" alt="Toy">
+                <img src="img112.jpg" alt="Toy">
+                <img src="img113.jpg" alt="Carrom">
+                <img src="img114.jpg" alt="Squid Game Toy">
+            </div>
+        </div>
+
+        <div class="product22-box">
+            <h3>Up to 60% off | Curated kitchen products</h3>
+            <div class="images22">
+                <img src="img115.jpg" alt="Bottle">
+                <img src="img116.jpg" alt="Opener">
+                <img src="img117.jpg" alt="Chopper">
+                <img src="img118.jpg" alt="Switches">
+            </div>
+        </div>
+
+        <div class="product22-box">
+            <h3>Customer’s Most-Loved products</h3>
+            <div class="images22">
+                <img src="img111.jpg" alt="Toy">
+                <img src="img112.jpg" alt="Toy">
+                <img src="img113.jpg" alt="Carrom">
+                <img src="img114.jpg" alt="Squid Game Toy">
+            </div>
+        </div>
+
+        <div class="product22-box">
+            <h3>Up to 60% off | Trending products from Emerging...</h3>
+            <div class="images22">
+                <img src="img115.jpg" alt="Bottle">
+                <img src="img116.jpg" alt="Opener">
+                <img src="img117.jpg" alt="Chopper">
+                <img src="img118.jpg" alt="Switches">
+            </div>
+        </div>
+
+        <div class="product22-box">
+            <h3>Up to 60% off | Trending products from Emerging...</h3>
+            <div class="images22">
+                <img src="img115.jpg" alt="Bottle">
+                <img src="img116.jpg" alt="Opener">
+                <img src="img117.jpg" alt="Chopper">
+                <img src="img118.jpg" alt="Switches">
+            </div>
+        </div>
+
+    </div>
+
+
+    <footer class="footer">
+        <div class="back-to-top" onclick="scrollToTop()">Back to top</div>
+
+        <div class="footer-sections">
+            <div class="footer-column">
+                <h4>Get to Know Us</h4>
+                <a href="#">About Amazon</a>
+                <a href="#">Careers</a>
+                <a href="#">Press Releases</a>
+                <a href="#">Amazon Science</a>
+            </div>
+            <div class="footer-column">
+                <h4>Connect with Us</h4>
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </div>
+            <div class="footer-column">
+                <h4>Make Money with Us</h4>
+                <a href="#">Sell on Amazon</a>
+                <a href="#">Amazon Global Selling</a>
+                <a href="#">Advertise Your Products</a>
+            </div>
+            <div class="footer-column">
+                <h4>Let Us Help You</h4>
+                <a href="#">Your Account</a>
+                <a href="#">Returns Centre</a>
+                <a href="#">Amazon App Download</a>
+                <a href="#">Help</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo" class="logo">
+            <div class="settings">
+                <button>🌐 English</button>
+                <button>🇮🇳 India</button>
+            </div>
+        </div>
+    </footer>
+
+    <div class="footer-services">
+        <div class="service-links">
+            <div><strong>AbeBooks</strong><br><span>Books, art & collectibles</span></div>
+            <div><strong>Amazon Web Services</strong><br><span>Cloud Computing Services</span></div>
+            <div><strong>Audible</strong><br><span>Download Audio Books</span></div>
+            <div><strong>IMDb</strong><br><span>Movies & Celebrities</span></div>
+            <div><strong>Shopbop</strong><br><span>Designer Fashion Brands</span></div>
+            <div><strong>Amazon Business</strong><br><span>For Your Business</span></div>
+            <div><strong>Prime Now</strong><br><span>2-Hour Delivery</span></div>
+            <div><strong>Prime Music</strong><br><span>100 million songs, ad-free</span></div>
+        </div>
+
+        <div class="footer-legal">
+            <a href="#">Conditions of Use & Sale</a>
+            <a href="#">Privacy Notice</a>
+            <a href="#">Interest-Based Ads</a>
+            <br>
+            <br>
+            <p id="para">Made with ❤️ by Krishna Saraswat</p>
+        </div>
+    </div>
+
+
+    <script>
+        function scrollLeft(id) {
+            document.getElementById(id).scrollBy({
+                left: -200,
+                behavior: 'smooth'
+            });
+        }
+
+        function scrollRight(id) {
+            document.getElementById(id).scrollBy({
+                left: 200,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+    <script>
+        function scrollLeft(id) {
+            document.getElementById(id).scrollBy({
+                left: -200,
+                behavior: 'smooth'
+            });
+        }
+
+        function scrollRight(id) {
+            document.getElementById(id).scrollBy({
+                left: 200,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+</body>
+
+</html>
